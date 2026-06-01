@@ -29,8 +29,8 @@ function renderHome() {
         <div class="med-card">
           <div class="med-icon"><i class="ti ti-pill"></i></div>
           <div class="med-info">
-            <div class="med-name">${med.nome}</div>
-            <div class="med-dose">${med.dose}</div>
+            <div class="med-name">${med.nome}${med.dose ? `<span class="med-dose-inline"> ${med.dose}</span>` : ''}</div>
+            <div class="med-dose">${[med.quantidade, med.forma, med.instrucao].filter(Boolean).join(' · ')}</div>
             <div class="med-horarios"><i class="ti ti-clock" style="font-size:11px"></i> ${horario}</div>
           </div>
           <button class="med-check ${tomado ? 'tomado' : ''}"
